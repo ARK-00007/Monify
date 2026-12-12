@@ -1,0 +1,441 @@
+/* Basic page setup */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background-color: #dcf7e1;
+  color: #111111;
+}
+
+/* Top Navigation Bar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 20px;
+  border-bottom: 1px solid #dddddd;
+  background-color: #ffffff;
+}
+
+.nav-left {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.menu-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  cursor: pointer;
+}
+
+.menu-lines span {
+  width: 24px;
+  height: 3px;
+  background-color: #222222;
+  border-radius: 2px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+}
+
+.logo {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.brand-name {
+  font-size: 20px;
+  font-weight: bold;
+  color: #3b5948;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  border: 1.5px solid #555555;
+  border-radius: 20px;
+  padding: 4px 12px;
+  width: 240px;
+}
+
+.search-box input {
+  border: none;
+  outline: none;
+  margin-left: 6px;
+  width: 100%;
+  font-size: 14px;
+}
+
+.nav-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.login-btn {
+  background-color: #dcdcdc;
+  color: #13a84a;
+  text-decoration: none;
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.signup-btn {
+  background-color: #19c348;
+  color: #ffffff;
+  text-decoration: none;
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+/* Big Green Banner (Same squeezed height & centered text) */
+.banner {
+  position: relative;
+  width: 100%;
+  height: 320px;
+  background-color: #16a34a;
+}
+
+.banner-img {
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  display: block;
+}
+
+.banner-text {
+  position: absolute;
+  top: 50%;
+  left: 40px;
+  transform: translateY(-50%);
+  color: #ffffff;
+  text-align: center;
+}
+
+.banner-text h1 {
+  font-size: 40px;
+  margin-bottom: 16px;
+  text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.3);
+}
+
+.banner-text p {
+  font-size: 20px;
+  line-height: 1.4;
+}
+
+/* Main White Card Container */
+.page-area {
+  padding: 25px 20px 50px;
+  display: flex;
+  justify-content: center;
+}
+
+.expense-box {
+  background-color: #ffffff;
+  width: 100%;
+  max-width: 680px;
+  border-radius: 28px;
+  padding: 28px 34px 36px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+}
+
+.box-header h2 {
+  font-size: 26px;
+  margin-bottom: 12px;
+}
+
+.divider-line {
+  height: 2px;
+  background-color: #222222;
+  margin-bottom: 22px;
+  position: relative;
+}
+
+/* Small dots at both ends of the line */
+.divider-line::before,
+.divider-line::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  background-color: #222222;
+  border-radius: 50%;
+  position: absolute;
+  top: -2px;
+}
+
+.divider-line::before {
+  left: 0;
+}
+
+.divider-line::after {
+  right: 0;
+}
+
+/* Form Labels and Inputs */
+.expense-form {
+  display: flex;
+  flex-direction: column;
+}
+
+.expense-form > label {
+  font-size: 18px;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+.expense-form input[type="number"],
+.expense-form input[type="text"],
+.expense-form select {
+  width: 100%;
+  padding: 10px 18px;
+  font-size: 16px;
+  font-weight: bold;
+  border: 1.5px solid #222222;
+  border-radius: 25px;
+  margin-bottom: 18px;
+  outline: none;
+  background-color: #ffffff;
+}
+
+/* Category Circles Row */
+.category-circles {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.circle-item {
+  cursor: pointer;
+}
+
+/* Hide the default radio dot */
+.circle-item input {
+  display: none;
+}
+
+.circle-item span {
+  width: 62px;
+  height: 62px;
+  border: 1.5px solid #222222;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 30px;
+  background-color: #ffffff;
+  transition: 0.2s;
+}
+
+/* Highlight the circle when clicked */
+.circle-item input:checked + span {
+  background-color: #c8f7d2;
+  border: 2.5px solid #19c348;
+  transform: scale(1.06);
+}
+
+/* Date Row */
+.date-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.date-row label {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.date-row input {
+  max-width: 240px;
+  margin-bottom: 0 !important;
+  text-align: center;
+}
+
+/* Bottom Buttons */
+.button-row {
+  display: flex;
+  gap: 18px;
+  margin-top: 10px;
+}
+
+.save-btn {
+  flex: 1;
+  background-color: #0bc838;
+  color: #111111;
+  font-size: 24px;
+  font-weight: bold;
+  border: 1.5px solid #111111;
+  border-radius: 25px;
+  padding: 14px;
+  cursor: pointer;
+}
+
+.save-btn:hover {
+  background-color: #09b030;
+}
+
+.cancel-btn {
+  flex: 1;
+  background-color: #ffffff;
+  color: #0bc838;
+  font-size: 24px;
+  font-weight: bold;
+  text-decoration: none;
+  text-align: center;
+  border: 1.5px solid #111111;
+  border-radius: 25px;
+  padding: 14px;
+}
+
+.cancel-btn:hover {
+  background-color: #f3f3f3;
+}
+
+/* Dark tint behind the open menu */
+.menu-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.35);
+  z-index: 90;
+}
+
+.menu-overlay.open {
+  display: block;
+}
+
+/* Slide-out Side Menu Box */
+.side-menu {
+  position: fixed;
+  top: 0;
+  left: -300px;
+  width: 280px;
+  height: 100vh;
+  background-color: #ffffff;
+  border-right: 2px solid #111111;
+  border-top-right-radius: 20px;
+  border-bottom-right-radius: 20px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: left 0.3s ease;
+  z-index: 100;
+}
+
+.side-menu.open {
+  left: 0;
+}
+
+/* Top Logo & X Button */
+.side-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 16px;
+  border-bottom: 1.5px solid #cccccc;
+}
+
+.side-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.side-title {
+  font-size: 24px;
+  font-weight: bold;
+  background: linear-gradient(to right, #1b9aaa, #38b000);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  font-size: 22px;
+  font-weight: bold;
+  cursor: pointer;
+  color: #111111;
+}
+
+/* Navigation Links */
+.side-links {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 20px;
+  margin-bottom: auto;
+}
+
+.side-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  text-decoration: none;
+  color: #111111;
+  font-size: 17px;
+  font-weight: bold;
+  transition: background-color 0.2s;
+}
+
+.side-item:hover {
+  background-color: #e6f9ea;
+  color: #138a36;
+}
+
+.side-icon {
+  font-size: 22px;
+  width: 28px;
+  text-align: center;
+}
+
+/* Bottom User Box */
+.user-card {
+  border: 2px solid #1b5e3a;
+  border-radius: 14px;
+  padding: 14px;
+  text-align: center;
+  background-color: #f6fcf8;
+}
+
+.user-name {
+  font-size: 18px;
+  font-weight: bold;
+  color: #111111;
+  margin-bottom: 4px;
+}
+
+.logout-link {
+  font-size: 16px;
+  font-weight: bold;
+  color: #1b5e3a;
+  text-decoration: none;
+}
+
+.logout-link:hover {
+  text-decoration: underline;
+}

@@ -13,65 +13,74 @@
       <span></span><span></span><span></span>
     </button>
 
-    <a class="brand" href="#">
+    <a class="brand" href="index.html">
       <img src="images/monify_logo.jpg" alt="Monify logo">
       <strong>Monify</strong>
     </a>
 
     <form class="search" role="search">
       <input type="search" placeholder="Search Here..." aria-label="Search">
-      <button aria-label="Search">⌕</button>
+      <button type="submit" aria-label="Search">&#8981;</button>
     </form>
 
     <nav class="account-nav">
-      <a href="#login">Log In</a>
-      <a href="#signup">Sign Up</a>
+      <a href="log_in.html">Log In</a>
+      <a href="sign_up.html">Sign Up</a>
     </nav>
   </header>
 
-  <!-- Slide-out menu -->
+  <!-- Slide-out menu (Cleaned up to 4 core items + Guest User) -->
   <div class="menu-backdrop" hidden>
     <aside class="menu-panel" id="site-menu" role="dialog"
            aria-modal="true" aria-label="Main menu">
       <div class="menu-header">
-        <a class="menu-brand" href="#home">
+        <a class="menu-brand" href="index.html">
           <img src="images/monify_logo.jpg" alt="">
           <strong>Monify</strong>
         </a>
-        <button class="menu-close" type="button" aria-label="Close menu">×</button>
+        <button class="menu-close" type="button" aria-label="Close menu">&times;</button>
       </div>
 
       <nav class="menu-links" aria-label="Main navigation">
-        <a href="#home"><span class="menu-icon">⌂</span><span>Home</span></a>
-        <a href="#overview"><span class="menu-icon">▤</span><span>Financial Overview</span></a>
-        <a href="#savings"><span class="menu-icon">♧</span><span>Net Savings</span></a>
-        <a href="#create-savings-goal"><span class="menu-icon">◎</span><span>Create Savings Goal</span></a>
-        <a href="#transactions"><span class="menu-icon">▧</span><span>Recent Transactions</span></a>
-        <a href="#add-expense"><span class="menu-icon">▱</span><span>Add Expense</span></a>
-        <a href="#budget">
-          <span class="menu-icon">♜</span>
-          <span>Government Budget<br>&amp; Policy</span>
+        <a href="index.html">
+          <span class="menu-icon">&#127968;</span>
+          <span>Home</span>
+        </a>
+        <a href="Financial_overview.html">
+          <span class="menu-icon">&#128202;</span>
+          <span>Financial Overview</span>
+        </a>
+        <a href="add_expense.html">
+          <span class="menu-icon">&#128179;</span>
+          <span>Add Expense</span>
+        </a>
+        <a href="budget_policy.html">
+          <span class="menu-icon">&#127963;</span>
+          <span>Government Budget &amp; Policy</span>
         </a>
       </nav>
 
-      <a class="logout-button" href="#logout">Log Out &gt;</a>
+      <div class="user-card">
+        <p class="user-name">Guest User</p>
+        <a class="logout-button" href="log_in.html">Log Out &gt;</a>
+      </div>
     </aside>
   </div>
 
   <main>
-   <section class="hero">
-  <div class="hero-copy">
-    <h1>Smarter Budget<br><span>Brighter Futures</span></h1>
-    <p>
-      Explore budgets, taxes, government financial policies and<br class="desktop-only">
-      personal finance — all in one place.
-    </p>
-  </div>
+    <section class="hero">
+      <div class="hero-copy">
+        <h1>Smarter Budget<br><span>Brighter Futures</span></h1>
+        <p>
+          Explore budgets, taxes, government financial policies and<br class="desktop-only">
+          personal finance — all in one place.
+        </p>
+      </div>
 
-  <img class="hero-art"
-       src="images/banner.png"
-       alt="Monify finance banner illustration">
-</section>
+      <img class="hero-art"
+           src="images/banner.png"
+           alt="Monify finance banner illustration">
+    </section>
 
     <section class="quick-links" aria-label="Explore Monify">
       <a class="quick-card" href="#advisors">
@@ -79,7 +88,7 @@
         <b>Financial Advisors</b>
         <small>Compare financial advice<br>and find the right guidance.</small>
       </a>
-      <a class="quick-card" href="#overview">
+      <a class="quick-card" href="Financial_overview.html">
         <img src="images/Financial_overview.png" alt="">
         <b>Financial Overview</b>
         <small>Get a complete view of<br>your finances at a glance.</small>
@@ -89,17 +98,17 @@
         <b>Investing</b>
         <small>View and invest in the best<br>investment accounts.</small>
       </a>
-      <a class="quick-card" href="#savings">
-        <img src="images/Net_savings.png" alt="">
-        <b>Net Savings</b>
-        <small>Track your savings and<br>see your net worth grow.</small>
+      <a class="quick-card" href="add_expense.html">
+        <img src="images/transactions.png" alt="">
+        <b>Add Expense</b>
+        <small>Log a new expense and<br>track your daily spending.</small>
       </a>
-      <a class="quick-card" href="#transactions">
+      <a class="quick-card" href="Financial_overview.html">
         <img src="images/transactions.png" alt="">
         <b>Recent Transactions</b>
         <small>View your latest transactions<br>in one place.</small>
       </a>
-      <a class="quick-card" href="#budget">
+      <a class="quick-card" href="budget_policy.html">
         <img src="images/government_budget.png" alt="">
         <b>Government Budget</b>
         <small>Explore Union &amp; sector-wise<br>budgets and key allocations.</small>
@@ -116,8 +125,8 @@
         <span></span>
         <h2>Focus Areas</h2>
         <div class="carousel-buttons">
-          <button type="button" class="focus-next" aria-label="Next focus area">›</button>
-          <button type="button" class="focus-previous" aria-label="Previous focus area">‹</button>
+          <button type="button" class="focus-previous" aria-label="Previous focus area">&lsaquo;</button>
+          <button type="button" class="focus-next" aria-label="Next focus area">&rsaquo;</button>
         </div>
         <span></span>
       </div>
@@ -127,7 +136,7 @@
           <img src="images/tax-financial.png" alt="Tax policy illustration">
           <div>
             <h3>Tax Policy and<br>Financial Transparency</h3>
-            <a href="#tax-policy">Read More <i>›</i></a>
+            <a href="#tax-policy">Read More <i>&rsaquo;</i></a>
           </div>
         </article>
 
@@ -135,7 +144,7 @@
           <img src="images/fiscal.png" alt="Budget transparency illustration">
           <div>
             <h3>Budget Transparency<br>and Accountability</h3>
-            <a href="#transparency">Read More <i>›</i></a>
+            <a href="#transparency">Read More <i>&rsaquo;</i></a>
           </div>
         </article>
 
@@ -143,7 +152,7 @@
           <img src="images/health.png" alt="Health policy illustration">
           <div>
             <h3>Health</h3>
-            <a href="#health">Read More <i>›</i></a>
+            <a href="#health">Read More <i>&rsaquo;</i></a>
           </div>
         </article>
 
@@ -151,16 +160,15 @@
           <img src="images/nutrition.png" alt="Nutrition illustration">
           <div>
             <h3>Nutrition</h3>
-            <a href="#nutrition">Read More <i>›</i></a>
+            <a href="#nutrition">Read More <i>&rsaquo;</i></a>
           </div>
         </article>
 
         <article class="focus-card">
-          <!-- Replace with the path to your Social Inclusion image -->
           <img src="images/pocs-fscl.png" alt="Social inclusion policy illustration">
           <div>
             <h3>Policies for<br>Social Inclusion</h3>
-            <a href="#social-inclusion">Read More <i>›</i></a>
+            <a href="#social-inclusion">Read More <i>&rsaquo;</i></a>
           </div>
         </article>
       </div>
@@ -171,8 +179,8 @@
         <span></span>
         <h2>Insights</h2>
         <div class="carousel-buttons">
-          <button aria-label="Previous">›</button>
-          <button aria-label="Next">‹</button>
+          <button type="button" aria-label="Previous">&lsaquo;</button>
+          <button type="button" aria-label="Next">&rsaquo;</button>
         </div>
         <span></span>
       </div>
@@ -184,9 +192,10 @@
             <h3>Videos</h3>
             <p>
               Watch explainers and programme videos<br>
-              on various aspects of the government<br>budget
+              on various aspects of the government<br>
+              budget
             </p>
-            <a href="#videos">View All <i>›</i></a>
+            <a href="#videos">View All <i>&rsaquo;</i></a>
           </div>
         </article>
 
@@ -196,7 +205,7 @@
           <div class="insight-copy">
             <h3>Data visualisation</h3>
             <p>Explore interactive data visualisations on<br>government budgets</p>
-            <a href="#data">View All <i>›</i></a>
+            <a href="#data">View All <i>&rsaquo;</i></a>
           </div>
         </article>
       </div>

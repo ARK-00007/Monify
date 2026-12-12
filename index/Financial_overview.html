@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Monify - Financial Overview</title>
+  <link rel="stylesheet" href="Financial_overview.css">
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <!-- Top Navigation Bar -->
+  <header class="navbar">
+    <div class="nav-left">
+      <div class="menu-lines" onclick="toggleMenu()">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+      <a href="index.html" class="brand">
+        <img src="images/monify.jpeg" alt="Monify Logo" class="logo">
+        <span class="brand-name">Monify</span>
+      </a>
+    </div>
+
+    <div class="search-box">
+      <span>&#128269;</span>
+      <input type="text" placeholder="Search Monify">
+    </div>
+
+    <div class="nav-buttons">
+      <button class="login-btn">Log in</button>
+      <button class="signup-btn">Sign Up</button>
+    </div>
+  </header>
+
+  <!-- Dark background overlay when menu is open -->
+  <div class="menu-overlay" id="menuOverlay" onclick="toggleMenu()"></div>
+
+  <!-- Slide-Out Side Menu -->
+  <aside class="side-menu" id="sideMenu">
+    
+    <!-- Top Logo & Close Button -->
+    <div class="side-top">
+      <div class="side-brand">
+        <img src="images/monify.jpeg" alt="Monify Logo" class="logo">
+        <span class="side-title">Monify</span>
+      </div>
+      <button class="close-btn" onclick="toggleMenu()">&#10005;</button>
+    </div>
+
+    <!-- Clean 4-Item Navigation List -->
+    <nav class="side-links">
+      <a href="index.html" class="side-item">
+        <span class="side-icon">&#127968;</span>
+        <span>Home</span>
+      </a>
+
+      <a href="Financial_overview.html" class="side-item">
+        <span class="side-icon">&#128202;</span>
+        <span>Financial Overview</span>
+      </a>
+
+      <a href="add_expense.html" class="side-item">
+        <span class="side-icon">&#128179;</span>
+        <span>Add Expense</span>
+      </a>
+
+      <a href="budget_policy.html" class="side-item">
+        <span class="side-icon">&#127963;</span>
+        <span>Government Budget &amp; Policy</span>
+      </a>
+    </nav>
+
+    <!-- Anonymous User Card at the Bottom -->
+    <div class="user-card">
+      <p class="user-name">Guest User</p>
+      <a href="login.html" class="logout-link">Log Out &#8250;</a>
+    </div>
+
+  </aside>
+
+  <!-- Big Green Banner -->
+  <section class="banner">
+    <img src="images/banner.jpeg" alt="Financial Overview Banner" class="banner-img">
+    <div class="banner-text">
+      <h1>Financial Overview</h1>
+      <p>Manage your expenses with ease<br>and make every rupee count</p>
+    </div>
+  </section>
+
+  <!-- Main Page Content -->
+  <main class="page-box">
+
+    <!-- Export Report & Days Filter -->
+    <div class="action-row">
+      <button class="export-btn">Export Report</button>
+      <select class="days-select">
+        <option>Last 30 Days</option>
+        <option>Last 7 Days</option>
+        <option>Last 6 Months</option>
+      </select>
+    </div>
+
+    <!-- Total Balance Big Box -->
+    <a href="balance.html" class="card-link balance-card">
+      <span class="card-arrow">&#8594;</span>
+      <p class="card-title">Total Balance</p>
+      <div class="balance-row">
+        <h2 id="totalBalance">&#8377;60,000</h2>
+        <span class="sub-label">Available Balance</span>
+      </div>
+    </a>
+
+    <!-- Three Small Summary Boxes -->
+    <!-- Three Small Summary Boxes -->
+    <div class="three-cards">
+      <div id="incomeCard" class="card-link small-card" style="cursor: pointer;" title="Click to edit income">
+        <span class="card-arrow">&#9998;</span>
+        <p class="card-title">Total Income</p>
+        <h3 id="totalIncome">&#8377;60,000</h3>
+      </div>
+
+      <a href="expenses.html" class="card-link small-card">
+        <span class="card-arrow">&#8594;</span>
+        <p class="card-title">Total Expenses</p>
+        <h3 id="totalExpenses">&#8377;15,000</h3>
+      </a>
+
+      <a href="savings.html" class="card-link small-card">
+        <span class="card-arrow">&#8594;</span>
+        <p class="card-title">Net Savings</p>
+        <h3>&#8377;10,000</h3>
+      </a>
+    </div>
+
+    <!-- Bottom Chart & Category List -->
+    <div class="spending-section">
+      <!-- Pure CSS Donut Ring -->
+      <div class="chart-area">
+        <div class="donut-ring">
+          <div class="donut-hole"></div>
+        </div>
+      </div>
+
+      <!-- Category List & Add Button -->
+      <div class="category-area">
+        <h4>Spending By Category</h4>
+        <ul class="category-list">
+          <li style="color: #4678f3;">Housing &amp; Rent (50%)</li>
+          <li style="color: #b184f5;">Food (20%)</li>
+          <li style="color: #f7db56;">Transportation (10%)</li>
+          <li style="color: #f3b165;">Entertainment (5%)</li>
+          <li style="color: #eb6b76;">Loans (10%)</li>
+          <li style="color: #e869c0;">Utilities (5%)</li>
+        </ul>
+
+        <a href="add_expense.html" class="add-expense-btn">Add Expense &#9998;</a>
+        
+      </div>
+    </div>
+
+  </main>
+
+  <script src="script.js"></script>
+
+</body>
+</html>

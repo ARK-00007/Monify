@@ -1,0 +1,158 @@
+/* Basic page setup */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+/* Blue-to-green background */
+body {
+  min-height: 100vh;
+  background: linear-gradient(to right, #3a8da8, #8fd16b);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+/* Light green main box */
+.login-box {
+  background-color: #dffbe2;
+  border: 2px solid #111111;
+  border-radius: 30px;
+  width: 100%;
+  max-width: 960px;
+  padding: 40px 50px;
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+
+/* Left picture area */
+.left-side {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.side-picture {
+  width: 100%;
+  max-width: 400px;
+  height: auto;
+  border-radius: 15px;
+}
+
+/* Right form area */
+.right-side {
+  flex: 1;
+}
+
+.brand-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.logo {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.brand-name {
+  font-size: 28px;
+  font-weight: bold;
+  color: #2f6b4f;
+}
+
+.right-side h2 {
+  font-size: 34px;
+  color: #111111;
+  margin-bottom: 20px;
+}
+
+/* Input boxes */
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.login-form input {
+  width: 100%;
+  max-width: 360px;
+  padding: 12px 18px;
+  font-size: 16px;
+  font-weight: bold;
+  border: 2px solid #111111;
+  border-radius: 25px;
+  background-color: #ffffff;
+  outline: none;
+}
+
+.login-form input::placeholder {
+  color: #777777;
+}
+
+/* Forgot Password link */
+.forgot-link {
+  font-size: 14px;
+  font-weight: bold;
+  color: #1a23a6;
+  text-decoration: none;
+  margin-left: 10px;
+}
+
+.forgot-link:hover {
+  text-decoration: underline;
+}
+
+/* Light blue Continue button */
+.continue-btn {
+  width: 150px;
+  padding: 11px 20px;
+  margin-top: 2px;
+  font-size: 18px;
+  font-weight: bold;
+  color: #111111;
+  background-color: #6ce5e8;
+  border: 2px solid #111111;
+  border-radius: 25px;
+  cursor: pointer;
+}
+
+.continue-btn:hover {
+  background-color: #54d5d8;
+}
+
+/* Bottom Sign Up text */
+.signup-text {
+  margin-top: 14px;
+  font-size: 14px;
+  font-weight: bold;
+  color: #111111;
+}
+
+.signup-link {
+  display: inline-block;
+  margin-top: 4px;
+  font-size: 16px;
+  font-weight: bold;
+  color: #1a23a6;
+  text-decoration: none;
+}
+
+.signup-link:hover {
+  text-decoration: underline;
+}
+
+/* Stack neatly on smaller screens */
+@media (max-width: 768px) {
+  .login-box {
+    flex-direction: column;
+    padding: 30px 25px;
+  }
+}
