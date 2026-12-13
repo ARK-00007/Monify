@@ -1,3 +1,11 @@
+// Helper: Returns a unique storage key per logged-in user (or "guest" when not logged in)
+function getStorageKey(baseKey) {
+  const isLoggedIn = localStorage.getItem("monifyyLoggedIn") === "true";
+  const savedUser = JSON.parse(localStorage.getItem("monifyyUser"));
+  const prefix = isLoggedIn && savedUser && savedUser.contact ? savedUser.contact : "guest";
+  return prefix + "_" + baseKey;
+}
+
 // 1. Open and close the slide-out side menu (works on all pages)
 function toggleMenu() {
   const sideMenu = document.getElementById("sideMenu");
@@ -262,3 +270,12 @@ if (userProfileEl && isLoggedIn && savedUser && savedUser.name) {
     }
   });
 }
+
+// Continue as Guest (clears logged-in user and opens Home Page as Guest User)
+const guestBtns = document.querySelectorAll(".guest-btn");
+guestBtns.forEach((btn) => {
+  btn.addEventListener("click", function () {
+    localStorage.removeItem("monifyyLoggedIn");
+    window.location.href = "index.html";
+  });
+});
