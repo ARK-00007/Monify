@@ -6,7 +6,7 @@ function toggleMenu() {
   if (menuOverlay) menuOverlay.classList.toggle("open");
 }
 
-// 2. Save new expense (runs only when on add_expense.html)
+// 2. Save new expense + category breakdown (runs only when on add_expense.html)
 const expenseForm = document.getElementById("expenseForm");
 if (expenseForm) {
   expenseForm.addEventListener("submit", function (e) {
@@ -14,12 +14,39 @@ if (expenseForm) {
     const amount = Number(document.getElementById("amount").value);
     const oldTotal = Number(localStorage.getItem("extraSpent")) || 0;
     localStorage.setItem("extraSpent", oldTotal + amount);
+
+    // Save amount under the selected category radio button
+    const selectedRadio = document.querySelector('input[name="category"]:checked');
+    const categoryLabel = selectedRadio ? selectedRadio.value : "Other";
+
+    const categoryMap = {
+      "Housing & Rent": "housing",
+      "Food": "food",
+      "Transportation": "transport",
+      "Entertainment": "entertainment",
+      "Loans": "loans",
+      "Utilities": "utilities",
+      "Other": "utilities"
+    };
+
+    const key = categoryMap[categoryLabel] || "utilities";
+    const categoryTotals = JSON.parse(localStorage.getItem("categoryTotals")) || {
+      housing: 0,
+      food: 0,
+      transport: 0,
+      entertainment: 0,
+      loans: 0,
+      utilities: 0
+    };
+
+    categoryTotals[key] = (categoryTotals[key] || 0) + amount;
+    localStorage.setItem("categoryTotals", JSON.stringify(categoryTotals));
+
     window.location.href = "Financial_overview.html";
   });
 }
 
-// 3. Update totals (runs only when on Financial_overview.html)
-// 3. Update totals (runs only when on Financial_overview.html)
+// 3. Update totals & live donut chart (starts at ₹0 for live demo)
 const totalExpensesEl = document.getElementById("totalExpenses");
 const totalBalanceEl = document.getElementById("totalBalance");
 const totalIncomeEl = document.getElementById("totalIncome");
@@ -28,29 +55,135 @@ function updateOverviewNumbers() {
   if (!totalExpensesEl || !totalBalanceEl) return;
 
   const savedIncome = localStorage.getItem("customIncome");
-  const income = savedIncome !== null ? Number(savedIncome) : 60000;
+  const income = savedIncome !== null ? Number(savedIncome) : 0;
   const extra = Number(localStorage.getItem("extraSpent")) || 0;
 
-  const totalExpenses = 15000 + extra;
+  const totalExpenses = extra;
   const totalBalance = income - totalExpenses;
 
-  if (totalIncomeEl) totalIncomeEl.innerText = "₹" + income;
-  totalExpensesEl.innerText = "₹" + totalExpenses;
-  totalBalanceEl.innerText = "₹" + totalBalance;
+  if (totalIncomeEl) totalIncomeEl.innerText = "₹" + income.toLocaleString("en-IN");
+  totalExpensesEl.innerText = "₹" + totalExpenses.toLocaleString("en-IN");
+  totalBalanceEl.innerText = "₹" + totalBalance.toLocaleString("en-IN", { minimumFractionDigits: 2 });
+}
+
+function updateSpendingChart() {
+  const donut = document.getElementById("spendingDonut");
+  if (!donut) return;
+
+  const totals = JSON.parse(localStorage.getItem("categoryTotals")) || {
+    housing: 0,
+    food: 0,
+    transport: 0,
+    entertainment: 0,
+    loans: 0,
+    utilities: 0
+  };
+
+  const grandTotal =
+    totals.housing +
+    totals.food +
+    totals.transport +
+    totals.entertainment +
+    totals.loans +
+    totals.utilities;
+
+  // When ₹0 spent yet, show a neutral grey ring and 0% on all colorful labels
+  if (grandTotal === 0) {
+    donut.style.background = "#e2e8f0";
+    ["housing", "food", "transport", "entertainment", "loans", "utilities"].forEach((cat) => {
+      const el = document.getElementById("pct-" + cat);
+      if (el) el.innerText = "0%";
+    });
+    return;
+  }
+
+  // Calculate percentages for each category
+  const pHousing = Math.round((totals.housing / grandTotal) * 100);
+  const pFood = Math.round((totals.food / grandTotal) * 100);
+  const pTransport = Math.round((totals.transport / grandTotal) * 100);
+  const pEntertainment = Math.round((totals.entertainment / grandTotal) * 100);
+  const pLoans = Math.round((totals.loans / grandTotal) * 100);
+  const pUtilities = Math.max(0, 100 - (pHousing + pFood + pTransport + pEntertainment + pLoans));
+
+  // Update the colorful category text percentages
+  document.getElementById("pct-housing").innerText = pHousing + "%";
+  document.getElementById("pct-food").innerText = pFood + "%";
+  document.getElementById("pct-transport").innerText = pTransport + "%";
+  document.getElementById("pct-entertainment").innerText = pEntertainment + "%";
+  document.getElementById("pct-loans").innerText = pLoans + "%";
+  document.getElementById("pct-utilities").innerText = pUtilities + "%";
+
+  // Update the donut ring slices to match your exact colors
+  const s1 = pHousing;
+  const s2 = s1 + pFood;
+  const s3 = s2 + pTransport;
+  const s4 = s3 + pEntertainment;
+  const s5 = s4 + pLoans;
+
+  donut.style.background = `conic-gradient(
+    #4678f3 0% ${s1}%,
+    #b184f5 ${s1}% ${s2}%,
+    #f7db56 ${s2}% ${s3}%,
+    #f3b165 ${s3}% ${s4}%,
+    #eb6b76 ${s4}% ${s5}%,
+    #e869c0 ${s5}% 100%
+  )`;
 }
 
 updateOverviewNumbers();
+updateSpendingChart();
 
-// 4. Click Total Income card to edit income
+// 4. Custom Modal Box to Edit Total Income
 const incomeCard = document.getElementById("incomeCard");
-if (incomeCard) {
-  incomeCard.addEventListener("click", function () {
-    const currentIncome = localStorage.getItem("customIncome") || 60000;
-    const newIncome = prompt("Enter your new Total Income (₹):", currentIncome);
+const incomeModal = document.getElementById("incomeModal");
+const incomeInput = document.getElementById("incomeInput");
+const saveIncomeBtn = document.getElementById("saveIncomeBtn");
+const cancelIncomeBtn = document.getElementById("cancelIncomeBtn");
 
-    if (newIncome !== null && newIncome.trim() !== "" && !isNaN(newIncome)) {
-      localStorage.setItem("customIncome", Number(newIncome));
+if (incomeCard && incomeModal) {
+  incomeCard.addEventListener("click", function () {
+    const currentIncome = localStorage.getItem("customIncome") || "";
+    incomeInput.value = currentIncome;
+    incomeModal.classList.add("show");
+    incomeInput.focus();
+  });
+
+  function saveIncome() {
+    const val = incomeInput.value.trim();
+    if (val !== "" && !isNaN(val) && Number(val) >= 0) {
+      localStorage.setItem("customIncome", Number(val));
       updateOverviewNumbers();
+      incomeModal.classList.remove("show");
+    }
+  }
+
+  saveIncomeBtn.addEventListener("click", saveIncome);
+
+  incomeInput.addEventListener("keydown", function (e) {
+    if (e.key === "Enter") saveIncome();
+    if (e.key === "Escape") incomeModal.classList.remove("show");
+  });
+
+  cancelIncomeBtn.addEventListener("click", function () {
+    incomeModal.classList.remove("show");
+  });
+
+  incomeModal.addEventListener("click", function (e) {
+    if (e.target === incomeModal) {
+      incomeModal.classList.remove("show");
     }
   });
 }
+
+// 5. Reset everything back to ₹0
+const resetBtn = document.getElementById("resetBtn");
+if (resetBtn) {
+  resetBtn.addEventListener("click", function () {
+    localStorage.removeItem("customIncome");
+    localStorage.removeItem("extraSpent");
+    localStorage.removeItem("categoryTotals");
+    updateOverviewNumbers();
+    updateSpendingChart();
+  });
+}
+

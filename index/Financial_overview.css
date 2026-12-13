@@ -58,7 +58,7 @@ body {
 .brand-name {
   font-size: 20px;
   font-weight: bold;
-  color: #3b5948;
+  color: #208b25;
 }
 
 .search-box {
@@ -91,6 +91,7 @@ body {
   border-radius: 20px;
   font-weight: bold;
   cursor: pointer;
+  text-decoration: none;
 }
 
 .signup-btn {
@@ -101,6 +102,7 @@ body {
   border-radius: 20px;
   font-weight: bold;
   cursor: pointer;
+  text-decoration: none;
 }
 
 /* Big Green Banner */
@@ -288,14 +290,9 @@ body {
   width: 240px;
   height: 240px;
   border-radius: 50%;
-  background: conic-gradient(
-    #4678f3 0% 50%,
-    #b184f5 50% 70%,
-    #f3b165 70% 75%,
-    #f7db56 75% 85%,
-    #eb6b76 85% 95%,
-    #e869c0 95% 100%
-  );
+  border: 2px solid #0f172a;
+  box-shadow: 4px 5px 0px #0f172a;
+  background: #e2e8f0;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -306,7 +303,47 @@ body {
   height: 115px;
   background-color: #ffffff;
   border-radius: 50%;
+  border: 2px solid #0f172a;
 }
+
+.category-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 22px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.category-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #0f172a !important;
+  background: #f8fafc;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 6px 14px;
+}
+
+/* Colored dot on the left of each pill */
+.category-list li::before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1.5px solid #0f172a;
+  flex-shrink: 0;
+}
+
+.category-list li:nth-child(1)::before { background: #4678f3; }
+.category-list li:nth-child(2)::before { background: #b184f5; }
+.category-list li:nth-child(3)::before { background: #f7db56; }
+.category-list li:nth-child(4)::before { background: #f3b165; }
+.category-list li:nth-child(5)::before { background: #eb6b76; }
+.category-list li:nth-child(6)::before { background: #e869c0; }
 
 .category-area {
   flex: 1;
@@ -319,14 +356,6 @@ body {
   padding-bottom: 4px;
   margin-bottom: 12px;
   display: inline-block;
-}
-
-.category-list {
-  list-style-position: inside;
-  font-size: 18px;
-  font-weight: bold;
-  line-height: 1.7;
-  margin-bottom: 22px;
 }
 
 .add-expense-btn {
@@ -475,4 +504,99 @@ body {
 
 .logout-link:hover {
   text-decoration: underline;
+}
+
+/* Custom Edit Income Modal */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(4px);
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-overlay.show {
+  display: flex;
+}
+
+.modal-box {
+  background: #ffffff;
+  border: 2px solid #0f172a;
+  border-radius: 16px;
+  padding: 24px 28px;
+  width: 90%;
+  max-width: 360px;
+  box-shadow: 8px 10px 0px #0f5132;
+  text-align: left;
+  animation: popIn 0.18s ease-out;
+}
+
+@keyframes popIn {
+  from { transform: scale(0.92); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.modal-box h3 {
+  margin: 0 0 6px;
+  color: #0f172a;
+  font-size: 1.25rem;
+}
+
+.modal-box p {
+  margin: 0 0 14px;
+  color: #475569;
+  font-size: 0.9rem;
+}
+
+.modal-box input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 14px;
+  border: 2px solid #cbd5e1;
+  border-radius: 10px;
+  font-size: 1.05rem;
+  font-weight: bold;
+  color: #0f172a;
+  outline: none;
+  margin-bottom: 18px;
+}
+
+.modal-box input:focus {
+  border-color: #19c348;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.modal-cancel {
+  background: #e2e8f0;
+  color: #0f172a;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.modal-save {
+  background: #19c348;
+  color: #ffffff;
+  border: none;
+  padding: 8px 18px;
+  border-radius: 20px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.modal-save:hover {
+  background: #0f5132;
 }
