@@ -87,7 +87,7 @@ while ($row = $res->fetch_assoc()) {
 </head>
 <body>
 
-<?php include 'header.php'; ?>
+<?php include 'monifyy_header.php'; ?>
 
 <section class="hero">
     <h1>Government Budget &amp; Policy Insights</h1>

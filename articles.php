@@ -17,7 +17,7 @@ $categories = ['Personal Loans', 'Investing', 'Government Budget', 'Taxes', 'Tra
 </head>
 <body>
 
-<?php include 'header.php'; ?>
+<?php include 'monifyy_header.php'; ?>
 
 <section class="hero">
     <h1>Articles</h1>
