@@ -17,30 +17,7 @@ $categories = ['Personal Loans', 'Investing', 'Government Budget', 'Taxes', 'Tra
 </head>
 <body>
 
-<nav class="navbar">
-    <a href="articles.php" class="brand">Monifyy</a>
-    <div class="nav-links">
-        <a href="#">RESEARCH</a>
-        <a href="articles.php" class="active">INSIGHTS</a>
-        <a href="#">EVENTS</a>
-
-        <!-- Only visible when an Admin is logged in -->
-        <?php if (!empty($_SESSION['is_admin'])): ?>
-            <a href="admin.php" class="btn-outline">Admin Panel</a>
-        <?php endif; ?>
-
-        <!-- Normal User Authentication Links -->
-        <?php if (!empty($_SESSION['user_name'])): ?>
-            <span style="font-weight:700; color:#109c3d;">
-                Hi, <?= htmlspecialchars($_SESSION['user_name']) ?>
-            </span>
-            <a href="logout.php" class="btn-outline">Log Out</a>
-        <?php else: ?>
-            <a href="login.php" class="btn-outline">LOG IN</a>
-            <a href="signup.php" class="btn-green">SIGN UP</a>
-        <?php endif; ?>
-    </div>
-</nav>
+<?php include 'header.php'; ?>
 
 <section class="hero">
     <h1>Articles</h1>

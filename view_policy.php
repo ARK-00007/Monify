@@ -28,15 +28,7 @@ $other_res = $conn->query("SELECT policy_id, title, topic FROM gov_policies WHER
 
 <div id="readingProgress" style="position:fixed; top:0; left:0; height:4px; background:#109c3d; width:0%; z-index:999;"></div>
 
-<nav class="navbar">
-    <a href="gov_insights.php" class="brand">Monifyy</a>
-    <div class="nav-links">
-        <a href="gov_insights.php">&larr; Back to Government Insights</a>
-        <?php if (!empty($_SESSION['is_admin'])): ?>
-            <a href="gov_admin.php?edit=<?= $policy['policy_id'] ?>" class="btn-outline">Edit This Policy</a>
-        <?php endif; ?>
-    </div>
-</nav>
+<?php include 'header.php'; ?>
 
 <article class="reader-box">
     <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">

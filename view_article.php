@@ -26,15 +26,7 @@ if (!$article) {
 <!-- Green Reading Progress Bar at Top -->
 <div id="readingProgress" style="position:fixed; top:0; left:0; height:4px; background:#109c3d; width:0%; z-index:999;"></div>
 
-<nav class="navbar">
-    <a href="articles.php" class="brand">Monifyy</a>
-    <div class="nav-links">
-        <a href="articles.php">&larr; Back to All Articles</a>
-        <?php if (!empty($_SESSION['is_admin'])): ?>
-            <a href="admin.php" class="btn-outline">Admin Panel</a>
-        <?php endif; ?>
-    </div>
-</nav>
+<?php include 'header.php'; ?>
 
 <article class="reader-box">
     <span class="badge"><?= htmlspecialchars($article['category']) ?></span>

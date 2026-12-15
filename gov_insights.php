@@ -87,25 +87,7 @@ while ($row = $res->fetch_assoc()) {
 </head>
 <body>
 
-<nav class="navbar">
-    <a href="gov_insights.php" class="brand">Monifyy</a>
-    <div class="nav-links">
-        <a href="articles.php">ARTICLES</a>
-        <a href="gov_insights.php" class="active">GOV INSIGHTS</a>
-
-        <?php if (!empty($_SESSION['is_admin'])): ?>
-            <a href="gov_admin.php" class="btn-outline">Manage Policies</a>
-        <?php endif; ?>
-
-        <?php if (!empty($_SESSION['user_name'])): ?>
-            <span style="font-weight:700; color:#109c3d;">Hi, <?= htmlspecialchars($_SESSION['user_name']) ?></span>
-            <a href="logout.php" class="btn-outline">Log Out</a>
-        <?php else: ?>
-            <a href="login.php" class="btn-outline">LOG IN</a>
-            <a href="signup.php" class="btn-green">SIGN UP</a>
-        <?php endif; ?>
-    </div>
-</nav>
+<?php include 'header.php'; ?>
 
 <section class="hero">
     <h1>Government Budget &amp; Policy Insights</h1>
